@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import phrases from './data/languages.json'
 import Scene from './components/Scene.jsx'
-import { createAmbient } from './audio/ambient.js'
+import { createMusic } from './audio/player.js'
 
 // Numbers come straight from the dataset, so they can't be wrong
 const languageCount = phrases.length
@@ -21,12 +21,12 @@ export default function App() {
 
   // Music starts only when the person asks (browsers block sound until a click)
   const [music, setMusic] = useState(false)
-  const ambient = useRef(null)
-  useEffect(() => () => ambient.current?.dispose(), [])
+  const player = useRef(null)
+  useEffect(() => () => player.current?.dispose(), [])
   const toggleMusic = () => {
-    ambient.current ??= createAmbient()
-    if (music) ambient.current.stop()
-    else ambient.current.start()
+    player.current ??= createMusic()
+    if (music) player.current.stop()
+    else player.current.start()
     setMusic(!music)
   }
 
