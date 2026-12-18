@@ -1,0 +1,57 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body, #root, .page { height: 100%; }
+body { background: #070204; color: #f6dbe2; font-family: Georgia, serif; overflow: hidden; }
+.page {
+  position: relative;
+  background: radial-gradient(ellipse at 50% 42%, #2e0814 0%, #14040b 45%, #070204 80%);
+}
+
+/* Cinematic finish: darker edges and film grain */
+.vignette, .grain { position: absolute; pointer-events: none; }
+.vignette {
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 42%, transparent 42%, rgba(2, 0, 1, 0.72) 100%);
+}
+.grain {
+  inset: -5%;
+  opacity: 0.1; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); } 20% { transform: translate(-2%, 1%); }
+  40% { transform: translate(1%, -2%); } 60% { transform: translate(-1%, 2%); }
+  80% { transform: translate(2%, 1%); } 100% { transform: translate(0, 0); }
+}
+
+.header {
+  position: absolute; inset: 0 0 auto;
+  display: flex; flex-wrap: wrap; gap: 1rem;
+  justify-content: space-between; align-items: center;
+  padding: 1.25rem clamp(1rem, 4vw, 3rem);
+}
+.brand { letter-spacing: 0.3em; font-size: 0.8rem; }
+nav { display: flex; gap: 1.25rem; align-items: center; font-size: 0.9rem; }
+details { position: relative; }
+summary { cursor: pointer; list-style: none; }
+details p {
+  position: absolute; right: 0; top: 2.5rem; width: 15rem; z-index: 1;
+  padding: 1rem; background: #1a070d; border: 1px solid #5a1a2e; border-radius: 8px;
+}
+button {
+  font: inherit; color: inherit; cursor: pointer; background: transparent;
+  border: 1px solid #7a2540; border-radius: 99px; padding: 0.4rem 1rem;
+}
+button:hover { background: #3a0d1c; }
+
+.hero {
+  position: absolute; inset: auto 0 0; padding: 4rem 1rem 1rem;
+  background: linear-gradient(to top, #070204 40%, transparent);
+  text-align: center; pointer-events: none;
+}
+h1 { font-weight: 400; font-style: italic; font-size: clamp(1.5rem, 4vw, 2.8rem); }
+.hero p { margin-top: 0.5rem; opacity: 0.75; font-size: clamp(0.85rem, 2vw, 1rem); }
+footer { margin-top: 1.25rem; font-size: 0.75rem; opacity: 0.5; }
+.fade { animation: fade 2.5s ease both; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .fade, .grain { animation: none; } }
