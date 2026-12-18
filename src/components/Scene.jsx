@@ -24,6 +24,7 @@ export default function Scene({ playing, runId, onFinish }) {
   useEffect(() => {
     if (runId > 0) {
       clock.current = 0
+      if (rose.current) rose.current.rotation.y = 0
       userTookOver.current = false
       finished.current = false
       onFinish(false)
@@ -31,9 +32,13 @@ export default function Scene({ playing, runId, onFinish }) {
   }, [runId, onFinish])
 
   useFrame((state, delta) => {
-    if (!playing) return
-    clock.current += Math.min(delta, 0.1) // cap, so a lag spike can't make a jump
-    if (clock.current > 18) rose.current.rotation.y += delta * 0.2
+    // Time only moves while playing, but the camera and the finish check run
+    // either way, so a paused or reduced-motion start still gets framed properly.
+    if (playing) {
+      const step = Math.min(delta, 0.1) // cap, so a lag spike can't make a jump
+      clock.current += step
+      if (clock.current > 18) rose.current.rotation.y += step * 0.2
+    }
 
     if (!userTookOver.current && controls.current) {
       placeCamera(clock.current, state.camera, controls.current.target, {
