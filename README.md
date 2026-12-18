@@ -23,6 +23,8 @@ Open the address Vite prints (usually http://localhost:5173).
 ## Adding a language
 Add an entry to `src/data/languages.json` (`language`, `text`, `script`), then run `npm run validate`.
 
+Click **Play music** for a soft ambient soundtrack. It is generated live in the browser with the Web Audio API (see `src/audio/ambient.js`), so there is no audio file to license.
+
 The page respects `prefers-reduced-motion` and has Pause / Replay buttons.
 
 ## License

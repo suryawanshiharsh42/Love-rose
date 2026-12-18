@@ -1,7 +1,8 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import phrases from './data/languages.json'
 import Scene from './components/Scene.jsx'
+import { createAmbient } from './audio/ambient.js'
 
 // Numbers come straight from the dataset, so they can't be wrong
 const languageCount = phrases.length
@@ -17,6 +18,17 @@ export default function App() {
   const [runId, setRunId] = useState(0) // changing this restarts the animation
   const [finished, setFinished] = useState(false) // true once the closing quote should show
   const onFinish = useCallback((done) => setFinished(done), [])
+
+  // Music starts only when the person asks (browsers block sound until a click)
+  const [music, setMusic] = useState(false)
+  const ambient = useRef(null)
+  useEffect(() => () => ambient.current?.dispose(), [])
+  const toggleMusic = () => {
+    ambient.current ??= createAmbient()
+    if (music) ambient.current.stop()
+    else ambient.current.start()
+    setMusic(!music)
+  }
 
   return (
     <div className="page">
@@ -35,6 +47,9 @@ export default function App() {
             <summary>About</summary>
             <p>A rose made from the words “I love you” in many languages.</p>
           </details>
+          <button onClick={toggleMusic} aria-pressed={music}>
+            {music ? 'Mute music' : 'Play music'}
+          </button>
           <button onClick={() => { setRunId(runId + 1); setPlaying(true) }}>Replay</button>
           <button onClick={() => setPlaying(!playing)}>
             {playing ? 'Pause motion' : 'Play motion'}
